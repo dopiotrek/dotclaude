@@ -73,7 +73,7 @@ See [agents/README.md](agents/README.md).
 
 Reusable procedures in `skills/`, each `skill-name/SKILL.md`. Invoke with `/skill-name` (the **directory** name) or let Claude load one when its `description` matches. Roughly grouped:
 
-- **Stack / dev** — `ai-sdk`, `superforms-reference`, `svelte-component-architecture`, `tapforce-shadcn-svelte`, `tdd-workflow`, `turborepo`, `frontend-design`, `clean-comments`
+- **Stack / dev** — `superforms-reference`, `svelte-component-architecture`, `tapforce-shadcn-svelte`, `turborepo`, `frontend-design`
 - **SEO / growth** — `ai-seo`, `seo-audit`, `programmatic-seo`, `find-keywords`, `free-tool-strategy`, `google-search-console`, `web-design-guidelines`
 - **Writing / content** — `deep-dive-burst`, `writing-linkedin-posts`, `twitter-algorithm-optimizer`, `session-mining`
 - **Workflow** — `agent-handoff`, `ship`, `tutor`
