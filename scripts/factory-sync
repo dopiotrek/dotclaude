@@ -12,6 +12,9 @@ Writes, inside each repo:
                                (husky)
   .claude/skills/<name>/       shared skills from factory/skills, only those the
                                repo lists in .claude/factory-sync.json {"skills": [...]}
+                               A repo whose stack differs lists the shared rules it
+                               keeps as its own in {"ownRules": ["core", ...]}: they
+                               are never written or removed
   .claude/settings.json        claudeMdExcludes for the global copies, so a
                                local session does not load a rule twice; hook
                                entries that defer to ~/.claude/hooks when present
@@ -45,20 +48,32 @@ def with_header(text, src):
         return text[:end] + h + text[end:]
     return h + text
 
+def config(repo: Path):
+    cfg = repo / ".claude" / "factory-sync.json"
+    return json.loads(cfg.read_text()) if cfg.exists() else {}
+
+def own_rules(repo: Path):
+    own = set(config(repo).get("ownRules", []))
+    unknown = own - set(RULES) - set(VENDOR_ONLY_RULES)
+    if unknown:
+        sys.exit(f"{repo.name}: unknown shared rule in ownRules: {', '.join(sorted(unknown))}")
+    return {f".claude/rules/shared/{r}.md" for r in own}
+
 def wanted(repo: Path):
     files = {}
     for r in RULES:
         files[f".claude/rules/shared/{r}.md"] = with_header((DOT / "rules" / f"{r}.md").read_text(), f"rules/{r}.md")
     for name, src in VENDOR_ONLY_RULES.items():
         files[f".claude/rules/shared/{name}.md"] = with_header(src.read_text(), f"factory/{src.name}")
+    for rel in own_rules(repo):
+        files.pop(rel)
     for h in HOOKS:
         files[MARK + h] = (DOT / "hooks" / h).read_text()
     for h in FACTORY_HOOKS:
         files[MARK + h] = (DOT / "factory" / "hooks" / h).read_text()
     for h in GIT_HOOKS:
         files[MARK + h] = (DOT / "factory" / "git-hooks" / h).read_text()
-    cfg = repo / ".claude" / "factory-sync.json"
-    skills = json.loads(cfg.read_text()).get("skills", []) if cfg.exists() else []
+    skills = config(repo).get("skills", [])
     for name in skills:
         src = DOT / "factory" / "skills" / name
         if not src.is_dir():
@@ -136,7 +151,7 @@ def sync(repo: Path, check: bool):
     for d in ("rules/shared", "hooks/shared"):  # files no longer shared
         for p in (repo / ".claude" / d).glob("*") if (repo / ".claude" / d).exists() else []:
             rel = str(p.relative_to(repo))
-            if rel not in files:
+            if rel not in files and rel not in own_rules(repo):
                 changed.append(rel + " (remove)")
                 if not check:
                     p.unlink()
