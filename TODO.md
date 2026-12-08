@@ -250,3 +250,7 @@ Deferred:
       `/root/.ssh/authorized_keys`. Done 2026-10-31: `hetzner-cx-23` removed,
       backup in `authorized_keys.bak-2026-10-31`. Verified Mac `ssh hetzner` and
       Coolify's own SSH login to the host both still work.
+- [ ] **[WATCH]** mcpfs (https://github.com/openai/mcpfs): mounts MCP servers as
+      a read-only filesystem, tools become shell scripts. Skipped 2026-12-08: Linux
+      only (FUSE / virtio-fs) and marked a developer demo. Check again when it
+      supports macOS or is no longer a demo.
