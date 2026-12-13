@@ -90,7 +90,7 @@ Tuning via env vars:
 #### `drizzle-migration-guard.py`
 
 **Event:** PreToolUse (Write|Edit|MultiEdit)
-**Conditional:** Only runs on `.sql` files, `migrations/`, and `schema*` files
+**Conditional:** Only runs on `.sql` files, `migrations/`, `drizzle/`, and `schema*` files
 
 Prevents dangerous schema changes:
 
