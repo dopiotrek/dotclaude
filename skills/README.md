@@ -7,7 +7,7 @@ so these are **user-level** skills available in every project.
 
 ## How a skill is invoked
 
-- **By command:** type `/<directory-name>` (e.g. `/clean-comments`). The command
+- **By command:** type `/<directory-name>` (e.g. `/ship`). The command
   is the **directory** name, not the `name` field — keep them the same to avoid
   confusion.
 - **Automatically:** Claude reads each skill's `description` every turn and loads
@@ -36,20 +36,17 @@ Grouped for orientation; run `/` in Claude Code for the live list.
 
 - `supabase` — any Supabase task: Database, Auth, Edge Functions, Realtime, Storage, RLS, CLI/MCP, `supabase-js` / `@supabase/ssr`. (official, from supabase/agent-skills)
 - `supabase-postgres-best-practices` — Postgres performance & schema optimization rules from Supabase. (official)
-- `ai-sdk` — Vercel AI SDK questions and building AI features (generateText, streamText, tools, useChat).
 - `superforms-reference` — sveltekit-superforms + Zod patterns (scoped to Svelte/TS files).
 - `svelte-component-architecture` — component decomposition for SvelteKit / Svelte 5.
 - `shadcn` — React shadcn/ui: CLI, components, registries, presets. Not for Svelte repos. (official, from shadcn/ui)
 - `migrate-radix-to-base` — move a React shadcn project from Radix UI to Base UI. (official, ships with `shadcn`)
-- `tdd-workflow` — enforces test-driven development on test files.
 - `test-audit` — value gate for new tests; audit and prune low-value, duplicate, or implementation-coupled tests. (adapted from openclaw)
 - `turborepo` — Turborepo monorepo build/pipeline/caching guidance.
-- `frontend-design` — "Technical Swiss" UI constraints for consistent interfaces.
+- `frontend-design` — "Technical Swiss" UI constraints. Manual only (`/frontend-design`).
 - `awwwards-hero` — award-tier hero sections from reference images; hero only.
 - `awwwards-sections` — below-the-fold landing sections (features, pricing, proof, FAQ, footer); companion to `awwwards-hero`.
 - `awwwards-motion` — award-tier animation: easing, scroll choreography, micro-interactions, reduced-motion.
 - `uiverify` — verify pixel-level UI changes with computed-style measurements instead of screenshot judgment.
-- `clean-comments` — remove redundant/obvious code comments.
 - `shaders` — WebGPU effects with the `shaders` npm library (Svelte included); only fires in projects that use it or when the library is named. (official, from shader-effects-inc/shaders; trigger narrowed)
 - `security-audit` — security guidance by default; full multi-agent codebase audit with verified findings only when asked. Reports go to `~/security-audit-skill/<repo>/`. (official, from cloudflare/security-audit-skill)
 
@@ -58,7 +55,7 @@ Grouped for orientation; run `/` in Claude Code for the live list.
 - `ai-seo` — optimize content to be cited by AI search (AEO / GEO / LLMO).
 - `seo-audit` — technical and on-page SEO audit.
 - `programmatic-seo` — generate SEO pages at scale from templates + data.
-- `find-keywords` — keyword research, difficulty, intent, prioritization.
+- `find-keywords` — keyword research, difficulty, intent, prioritization. Manual only.
 - `free-tool-strategy` — plan/evaluate/build free tools for lead gen.
 - `google-search-console` — analyze GSC data and search performance.
 - `web-design-guidelines` — review UI against Web Interface Guidelines.
@@ -127,3 +124,12 @@ context.
   external signal instead — a command to run, a test that must go green
 - **Say how long the output should be.** Skills that produce documents get long
   documents unless they calibrate length to substance
+
+## Manual only
+
+These set `disable-model-invocation: true`. They cost nothing in the skill
+listing and run only when you type the command: `/thermo-nuclear-code-review`,
+`/find-keywords`, `/oklch-skill`, `/frontend-design`, `/review-animations`.
+
+`ai-sdk` lives in `factory/skills/`. A repo that uses the AI SDK opts in through
+`.claude/factory-sync.json`.

@@ -1,6 +1,6 @@
 ---
 name: svelte-component-architecture
-description: Component decomposition and architecture guidelines for SvelteKit/Svelte 5 apps. Use when creating new components, deciding how to split code, reviewing component structure, refactoring nested components, or when unsure whether to extract a component. Triggers on phrases like "where should this go", "too many components", "too nested", "extract component", "component structure", "file organization", "props drilling", "refactor components", "review architecture", or questions about component boundaries. Applies to src/**/*.svelte, src/lib/components/**.
+description: "Where Svelte 5 code should live: split a large .svelte file, extract a component, choose page vs feature vs UI component, fix prop drilling or deep nesting, or review component structure in a SvelteKit app. A repo's own CLAUDE.md placement rules win over this skill."
 ---
 
 # Svelte Component Architecture

@@ -1,13 +1,6 @@
 ---
 name: turborepo
-description: |
-  Turborepo monorepo build system guidance. Triggers on: turbo.json, task pipelines,
-  dependsOn, caching, remote cache, the "turbo" CLI, --filter, --affected, CI optimization, environment
-  variables, internal packages, monorepo structure/best practices, and boundaries.
-
-  Use when user: configures tasks/workflows/pipelines, creates packages, sets up
-  monorepo, shares code between apps, runs changed/affected packages, debugs cache,
-  or has apps/packages directories.
+description: "Turborepo config and debugging: turbo.json tasks and dependsOn, cache misses, env vars in tasks, --filter and --affected, CI runs, adding a new apps/ or packages/ workspace, and package boundaries. Use when a turbo task fails, is slow, or does not cache."
 metadata:
   version: 2.8.8-canary.2
 ---
