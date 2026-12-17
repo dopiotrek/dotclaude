@@ -15,7 +15,8 @@ description: Land the current work. In a factory repo (root `package.json` has a
 7. `gh pr create --fill`. The body says what changed, why, how it was verified, and lists any new migration or env variable.
 8. Right away, `gh pr merge <pr> --auto --squash`, with no question to Piotrek. GitHub merges when the required checks pass. If a check fails, fix it and push. If the base branch has no required checks, use `safe-merge --verified <pr> <head-sha>` instead (see `rules/factory-workflow.md`). Never push to `main`. If the repo has its own merge rules, follow them.
 9. Do not deploy by hand. The deploy runs from `main` after the merge. If the PR is already merged and that deploy has finished, check the live site: key pages return 200 and the changed feature renders. Otherwise say auto-merge is on and which checks are still running, and stop.
-10. Report: commits, PR URL, CI state, checks passed or failed, anything not done, and how to roll back (revert the squash commit through a new PR).
+10. Run the `cleanup` skill for this repo. The report phase always runs. Act only on the safe items. Never remove the worktree of a PR that is still open and waiting on auto-merge.
+11. Report: commits, PR URL, CI state, checks passed or failed, what cleanup removed or left, anything not done, and how to roll back (revert the squash commit through a new PR).
 
 ## Other repos
 
@@ -24,4 +25,5 @@ description: Land the current work. In a factory repo (root `package.json` has a
 6. Commit and push.
 7. Deploy with the project's direct command. Do not wait on GitHub Actions.
 8. Check the live site: key pages return 200 and the changed feature renders.
-9. Report: commits shipped, deploy URL, checks passed or failed, anything not done, and the rollback command.
+9. Run the `cleanup` skill for this repo: report, then act on safe items only.
+10. Report: commits shipped, deploy URL, checks passed or failed, what cleanup removed or left, anything not done, and the rollback command.
